@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sat Sep  5 15:44:05 2026
+
+@author: tarun
+"""
+import pandas as pd
+
+def show_data(data,concerned_data):
+    rows=[]
+    for ticker in data:
+        if ticker in concerned_data:
+
+            d = data[ticker].iloc[-1]
+            
+        
+            
+        
+            rows.append({
+        
+                "Ticker": ticker,
+                "Price":  d["Close"],
+                "Change": d["Change"],
+                "Day High":   d["High"],
+                "Day Low":  d["Low"],
+                "Swing":  round(100*(d["High"]-d["Low"])/d["Low"],2),
+                "Volume":d["Volume"],
+                "Vol_sd":d["sd"],
+                "SMA25": d["SMA25"],
+                "Dist25": d["Dist25"],
+                "flag_SMA25Day": d["flag_counter"]-d["anti_flag_counter"],
+            
+            
+                "Angle":             d["Angle"],
+                "Angle_flag":        d["Angle_flag"],
+                "SD_flag":        d["sd_flag"],
+                "S1": d["s1"],
+                "S2": d["s2"],
+                "R1": d["r1"],
+                "R2": d["r2"],
+               
+            })
+
+    return pd.DataFrame(rows)
+
+
+
